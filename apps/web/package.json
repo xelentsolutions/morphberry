@@ -1,0 +1,33 @@
+{
+  "name": "@morphberry/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@morphberry/ai-engine": "workspace:*",
+    "@morphberry/core": "workspace:*",
+    "@morphberry/pdf-engine": "workspace:*",
+    "@morphberry/platform": "workspace:*",
+    "@morphberry/ui": "workspace:*",
+    "lucide-vue-next": "^1.0.0",
+    "pdfjs-dist": "^6.5.438",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.0"
+  }
+}

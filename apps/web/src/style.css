@@ -1,0 +1,312 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/bricolage-grotesque';
+@source '../../../packages/ui/src';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Hanken Grotesk for the interface; Bricolage Grotesque for headings and the name. */
+  --font-sans: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  /* Corners are kept tight throughout: this is a tool, and its panels should read as panels. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+
+  /* One berry per kind of tool, used wherever a tool's kind is shown. */
+  --color-image: var(--image);
+  --color-pdf: var(--pdf);
+  --color-ai: var(--ai);
+  --color-privacy: var(--privacy);
+}
+
+/*
+ * Dark is the default. The chrome is a neutral graphite rather than a tinted black, the
+ * way photo software is, so the colours in a picture are not skewed by what surrounds it.
+ */
+:root,
+.dark {
+  color-scheme: dark;
+  --surface: #17181b;
+  --panel: #1f2125;
+  --raised: #2a2d33;
+  --line: #353840;
+  --ink: #eef0f3;
+  --muted: #949ba8;
+  --accent: #ff5a92;
+  --accent-strong: #ff7ea9;
+  --accent-ink: #1d0611;
+  --danger: #ff7062;
+  --ok: #6fdc8c;
+  --image: #ff5a92;
+  --pdf: #ffb454;
+  --ai: #8f8cff;
+  --privacy: #3fd0c0;
+}
+
+:root:not(.dark) {
+  color-scheme: light;
+  --surface: #eef0f3;
+  --panel: #ffffff;
+  --raised: #f5f6f8;
+  --line: #d5d9e0;
+  --ink: #15171c;
+  --muted: #5b6270;
+  --accent: #c81e5b;
+  --accent-strong: #a8164a;
+  --accent-ink: #ffffff;
+  --danger: #c5281c;
+  --ok: #1c7c3f;
+  --image: #c81e5b;
+  --pdf: #a85f00;
+  --ai: #4f48d6;
+  --privacy: #0b7a70;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+@utility field {
+  height: 2.25rem;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding-inline: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--muted) 60%, var(--line));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+/* Shows transparency behind image previews. */
+@utility checkerboard {
+  background-color: var(--surface);
+  background-image: conic-gradient(var(--panel) 25%, transparent 0 50%, var(--panel) 0 75%, transparent 0);
+  background-size: 16px 16px;
+}
+
+@utility icon-button {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--muted);
+
+  &:hover:not(:disabled) {
+    background: var(--raised);
+    color: var(--ink);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+}
+
+/*
+ * Form controls. Browsers draw sliders, dropdowns and tick boxes in their own style, which
+ * never matches a dark interface, so each one is drawn here instead.
+ */
+
+/* Sliders: a thin track that fills up to the handle. Components set --fill as a percentage. */
+input[type='range'] {
+  appearance: none;
+  height: 1.125rem;
+  background: transparent;
+  cursor: pointer;
+  --track: linear-gradient(to right, var(--accent) 0 var(--fill, 0%), var(--line) var(--fill, 0%) 100%);
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+input[type='range']::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 999px;
+  border: 2px solid var(--panel);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--muted);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 2px solid var(--panel);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--muted);
+}
+
+input[type='range']:hover::-webkit-slider-thumb,
+input[type='range']:focus-visible::-webkit-slider-thumb {
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+input[type='range']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-md);
+}
+
+/* Dropdowns: our own arrow, so they look the same in every browser and theme. */
+select.field {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23949ba8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+}
+
+select.field option,
+select.field optgroup {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* Number boxes without the tiny up and down arrows. */
+input[type='number'] {
+  appearance: textfield;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+/* Tick boxes and round options. */
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: none;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  background: var(--surface) center / 0.7rem no-repeat;
+  cursor: pointer;
+}
+
+input[type='radio'] {
+  border-radius: 999px;
+}
+
+input[type='checkbox']:checked {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E");
+}
+
+input[type='radio']:checked {
+  border: 4px solid var(--accent);
+  background-color: var(--accent-ink);
+}
+
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+input[type='checkbox']:focus-visible,
+input[type='radio']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* On/off switches. */
+input[type='checkbox'][role='switch'] {
+  width: 1.9rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  border-color: var(--line);
+  background: var(--raised) radial-gradient(circle at 0.5rem 50%, var(--muted) 0 0.3rem, transparent 0.34rem);
+}
+
+input[type='checkbox'][role='switch']:checked {
+  border-color: var(--accent);
+  background: var(--accent) radial-gradient(circle at calc(100% - 0.5rem) 50%, var(--accent-ink) 0 0.3rem, transparent 0.34rem);
+}
+
+/*
+ * Tooltips for icon buttons: add data-tip="…" and the label appears beside the button.
+ * Used where a native title would be slow to appear, such as the editor's tool rail.
+ */
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  z-index: 40;
+  transform: translateY(-50%);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
+}

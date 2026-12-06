@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# The install scripts of these two packages are not needed: the app and its tests run without
+# them. Listing them here keeps "pnpm install" from stopping to ask.
+allowBuilds:
+  canvas: false
+  protobufjs: false

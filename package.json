@@ -1,0 +1,20 @@
+{
+  "name": "morphberry",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "pnpm --filter @morphberry/web dev",
+    "dev:desktop": "pnpm --filter @morphberry/desktop tauri dev",
+    "build": "pnpm --filter @morphberry/web build",
+    "build:desktop": "pnpm --filter @morphberry/desktop tauri build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "license": "MIT"
+}

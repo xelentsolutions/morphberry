@@ -1,0 +1,150 @@
+import { ToolRegistry, type ToolDefinition } from '@morphberry/core'
+import type { Component } from 'vue'
+
+export const imageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp', 'image/avif']
+
+const definitions: ToolDefinition[] = [
+  {
+    id: 'image-editor',
+    title: 'Image editor',
+    description: 'Crop, draw, add text and shapes on a photo, with layers and undo. Opens Photoshop files too.',
+    category: 'image',
+    // ".psd" is listed as well so the file picker offers Photoshop files on every system.
+    accepts: [...imageTypes, 'image/vnd.adobe.photoshop', '.psd'],
+    local: true,
+  },
+  {
+    id: 'resize-image',
+    title: 'Resize image',
+    description: 'Change the pixel dimensions of a photo and export it as JPEG, PNG or WebP.',
+    category: 'image',
+    accepts: imageTypes,
+    local: true,
+  },
+  {
+    id: 'crop-image',
+    title: 'Crop image',
+    description: 'Cut a photo down to the part you want, freely or to a fixed aspect ratio.',
+    category: 'image',
+    accepts: imageTypes,
+    local: true,
+  },
+  {
+    id: 'blur-image',
+    title: 'Blur image',
+    description: 'Blur a whole photo, or just one area such as a face or a number plate.',
+    category: 'image',
+    accepts: imageTypes,
+    local: true,
+  },
+  {
+    id: 'enhance-colors',
+    title: 'Enhance colours',
+    description: 'Adjust brightness, contrast and saturation with a live preview.',
+    category: 'image',
+    accepts: imageTypes,
+    local: true,
+  },
+  {
+    id: 'compress-image',
+    title: 'Compress image',
+    description: 'Make an image file much smaller as JPEG, WebP or PNG, with or without colour reduction.',
+    category: 'image',
+    accepts: imageTypes,
+    local: true,
+  },
+  {
+    id: 'split-pdf',
+    title: 'Split PDF',
+    description: 'Turn every page of a PDF into its own PDF file.',
+    category: 'pdf',
+    accepts: ['application/pdf'],
+    local: true,
+  },
+  {
+    id: 'merge-pdf',
+    title: 'Combine into PDF',
+    description: 'Join PDFs and images into a single PDF, in the order you choose.',
+    category: 'pdf',
+    accepts: ['application/pdf', ...imageTypes],
+    local: true,
+  },
+  {
+    id: 'pdf-to-jpg',
+    title: 'PDF to images',
+    description: 'Export each page of a PDF as a JPEG or PNG image.',
+    category: 'pdf',
+    accepts: ['application/pdf'],
+    local: true,
+  },
+  {
+    id: 'remove-background',
+    title: 'Remove background',
+    description: 'Remove the background of a photo, blur it, or replace it with a colour.',
+    category: 'ai',
+    accepts: imageTypes,
+    local: true,
+  },
+  {
+    id: 'ai-denoise',
+    title: 'AI Denoise',
+    description: 'Reduce grain and noise while keeping detail, for photos taken in low light.',
+    category: 'ai',
+    accepts: imageTypes,
+    local: true,
+  },
+  {
+    id: 'ai-sharpen',
+    title: 'AI Sharpen',
+    description: 'Recover detail and sharpness from photos that are slightly blurred or shaken.',
+    category: 'ai',
+    accepts: imageTypes,
+    local: true,
+  },
+  {
+    id: 'clean-metadata',
+    title: 'Clean metadata',
+    description: 'Remove location, camera, author and other hidden details from photos, videos, PDFs and Office files.',
+    category: 'privacy',
+    accepts: [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/gif',
+      'image/heic',
+      'image/heif',
+      'image/avif',
+      'application/pdf',
+      'video/mp4',
+      'video/quicktime',
+      'video/x-m4v',
+      'application/msword',
+      'application/vnd.ms-excel',
+      'application/vnd.ms-powerpoint',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    ],
+    local: true,
+  },
+]
+
+export const tools = new ToolRegistry()
+definitions.forEach((definition) => tools.register(definition))
+
+/** Tool components load on demand so each page only ships the engine it needs. */
+export const toolComponents: Record<string, () => Promise<{ default: Component }>> = {
+  'image-editor': () => import('./tools/ImageEditorTool.vue'),
+  'resize-image': () => import('./tools/ResizeImageTool.vue'),
+  'crop-image': () => import('./tools/CropImageTool.vue'),
+  'blur-image': () => import('./tools/BlurImageTool.vue'),
+  'enhance-colors': () => import('./tools/EnhanceColorsTool.vue'),
+  'compress-image': () => import('./tools/CompressImageTool.vue'),
+  'split-pdf': () => import('./tools/SplitPdfTool.vue'),
+  'merge-pdf': () => import('./tools/CombinePdfTool.vue'),
+  'pdf-to-jpg': () => import('./tools/PdfToImagesTool.vue'),
+  'remove-background': () => import('./tools/RemoveBackgroundTool.vue'),
+  'ai-denoise': () => import('./tools/RestoreImageTool.vue'),
+  'ai-sharpen': () => import('./tools/RestoreImageTool.vue'),
+  'clean-metadata': () => import('./tools/CleanMetadataTool.vue'),
+}

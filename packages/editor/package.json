@@ -1,0 +1,17 @@
+{
+  "name": "@morphberry/editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@morphberry/core": "workspace:*",
+    "@morphberry/image-engine": "workspace:*",
+    "ag-psd": "^34.2.4",
+    "fabric": "^7.4.0"
+  }
+}

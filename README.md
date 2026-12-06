@@ -93,7 +93,7 @@ The desktop app is a [Tauri 2](https://tauri.app) shell around the same web app.
 pnpm --filter @morphberry/desktop tauri build
 ```
 
-Installers for Windows and macOS (Apple silicon and Intel) are also built on GitHub by the workflow in `.github/workflows/release.yml`. To publish a version: set the new version number in `apps/desktop/src-tauri/tauri.conf.json`, commit, then push a tag such as `v0.2.0`. The workflow builds the installers and attaches them to a draft release named after that version, which you review and publish. It can also be started by hand from the Actions tab.
+Installers for Windows and macOS (Apple silicon and Intel) are also built on GitHub by the workflow in `.github/workflows/release.yml`. To publish a version: set the new version number in `apps/desktop/src-tauri/tauri.conf.json`, commit and push, then start the workflow from the Actions tab (Release desktop installers, Run workflow). It builds the installers and attaches them to a draft release named after that version. Review the draft and publish it; publishing creates the version tag.
 
 The installers are **not code-signed**. Windows will warn about an unknown publisher, and macOS will refuse to open the app until the user allows it in System Settings. Removing those warnings needs a Windows code-signing certificate and an Apple Developer account.
 

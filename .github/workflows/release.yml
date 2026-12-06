@@ -1,11 +1,9 @@
 name: Release desktop installers
 
 # Builds the Windows and macOS installers and attaches them to a draft GitHub release.
-# Runs when a version tag such as v0.2.0 is pushed, or by hand from the Actions tab.
+# Started by hand from the Actions tab. It does not run on tags: publishing the draft
+# creates the version tag, and a tag trigger would then build everything a second time.
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
 
 permissions:

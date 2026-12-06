@@ -117,7 +117,7 @@ This is a pnpm workspace.
 
 ## Current state and known limits
 
-- Developed and checked on Windows in a Chromium browser. It has **not** yet been tested on macOS, in Safari or Firefox, or as a packaged desktop app, and a production build has not been verified. The release workflow has not yet been run.
+- Developed and checked on Windows in a Chromium browser. The Windows installer has been built, installed and tried: every tool opens, and compression, PDF rendering, metadata cleaning, the image editor, Remove background and AI Sharpen all ran in the installed app. Its open and save dialogs were not exercised in that check. It has **not** yet been tested on macOS or in Safari or Firefox, and the release workflow on GitHub has not yet been run.
 - Very large images can be slow or run out of memory; limits are 200 MB per file (1 GB for videos in Clean metadata) and 100 megapixels.
 - Clean metadata is covered by automated tests on small constructed files and one real JPEG. It has not yet been checked against real phone videos, HEIC or AVIF photos, or files saved by Acrobat and Microsoft Office. Open the cleaned copy and check it before you share it, and keep your original.
 - Opening PSD files has been checked with generated test files, not with files saved by Photoshop.
